@@ -19,13 +19,12 @@
 
 "use server";
 import { createClient } from "../../../../utils/supabase/server";
-import { getRedirectUrl } from "../../../../utils/runtime/getRedirectUrl";
 
 export async function forgetPassword(formData: FormData) {
   const email = String(formData.get("email"));
   const supabase = await createClient();
 
-  const redirectTo = getRedirectUrl("/auth/update-password");
+  const redirectTo = `${process.env.NEXT_PUBLIC_SITE_URL}/auth/update-password`; // ← direct usage
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo,
