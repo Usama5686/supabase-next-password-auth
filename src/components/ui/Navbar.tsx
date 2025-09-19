@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { redirect, usePathname } from "next/navigation";
-import { createClient } from "../../../utils/supabase/client";
+import { createClient } from "../../utils/supabase/client";
 
 export default function Navbar() {
   const supabase = createClient();

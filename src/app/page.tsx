@@ -1,7 +1,7 @@
 // src/app/page.tsx
 
 import { redirect } from "next/navigation";
-import { getUserServer } from "../../utils/auth/getUserServer";
+import { getUserServer } from "../utils/auth/getUserServer";
 import HeroTitleImage from "@/components/ui/HeroTitleImage";
 
 export default async function Home() {

@@ -1,7 +1,7 @@
 // src/app/auth/update-password/actions/updatePassword.ts
 "use server";
 
-import { createClient } from "../../../../../utils/supabase/server";
+import { createClient } from "../../../../utils/supabase/server";
 
 export const updatePassword = async (formData: FormData) => {
   const code = String(formData.get("code") || "");
@@ -14,8 +14,9 @@ export const updatePassword = async (formData: FormData) => {
   const supabase = await createClient();
 
   // 1) Validate the code and create a session (Supabase validation)
-  const { error: exchangeErr } =
-    await supabase.auth.exchangeCodeForSession(code);
+  const { error: exchangeErr } = await supabase.auth.exchangeCodeForSession(
+    code
+  );
   if (exchangeErr) return { ok: false, message: exchangeErr.message };
 
   // 2) Update password for that session’s user

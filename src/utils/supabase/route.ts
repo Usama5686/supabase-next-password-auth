@@ -1,4 +1,4 @@
-// utils/supabase/route.ts
+// src/utils/supabase/route.ts
 
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
@@ -22,7 +22,7 @@ export function createRouteClient(req: NextRequest) {
           });
         },
       },
-    },
+    }
   );
 
   // We'll forward the Set-Cookie headers from `res` in your redirect

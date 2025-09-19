@@ -1,8 +1,8 @@
 // src/app/auth/forget-password/actions/forget-password.ts
 
 "use server";
-import { createClient } from "../../../../../utils/supabase/server";
-import { getRedirectUrl } from "../../../../../utils/runtime/getRedirectUrl";
+import { createClient } from "../../../../utils/supabase/server";
+import { getRedirectUrl } from "../../../../utils/runtime/getRedirectUrl";
 
 export async function forgetPassword(formData: FormData) {
   const email = String(formData.get("email"));
