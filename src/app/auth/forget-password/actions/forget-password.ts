@@ -10,10 +10,10 @@ export async function forgetPassword(formData: FormData) {
 
   // const redirectTo = await getRedirectUrl("/auth/update-password");
 
-  // const redirectTo =
-  //   "https://supabase-next-password-auth.vercel.app/auth/update-password";
+  const redirectTo =
+    "https://supabase-next-password-auth.vercel.app/auth/update-password";
 
-  const redirectTo = "http://localhost:3000/auth/update-password";
+  // const redirectTo = "http://localhost:3000/auth/update-password";
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo,
