@@ -25,6 +25,7 @@ function ForgetPasswordForm() {
 
     if (res.ok) {
       dispatch(showAlert({ type: "success", message: res.message }));
+      console.log(res.check);
       router.push("/auth/login");
     } else {
       dispatch(showAlert({ type: "error", message: res.message }));
