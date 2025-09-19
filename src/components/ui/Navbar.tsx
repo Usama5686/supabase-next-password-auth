@@ -19,7 +19,7 @@ export default function Navbar() {
         {/* Logo */}
 
         <Link href="/" className="text-lg font-bold text-gray-800">
-          Auth
+          Auth App
         </Link>
 
         <ul className="flex items-center gap-6">
