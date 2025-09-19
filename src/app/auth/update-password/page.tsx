@@ -1,8 +1,7 @@
 // app/auth/update-password/page.tsx (Server Component)
-import { getUserServer } from "@/utils/auth/getUserServer";
+
 import { createClient } from "../../../utils/supabase/server";
 import UpdatePasswordForm from "../components/update-password/UpdatePasswordForm";
-import { redirect } from "next/navigation";
 
 export default async function Page({
   searchParams,

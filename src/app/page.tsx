@@ -9,7 +9,7 @@ export default async function Home() {
   if (!user) redirect("/auth/login"); // or show a guest view
 
   return (
-    <div className="relative inset-0 m-auto flex h-screen w-full max-w-3xl flex-col items-center justify-center px-4">
+    <div className="relative inset-0 m-auto flex h-screen w-full max-w-3xl flex-col items-center justify-center px-4 -mt-16">
       <HeroTitleImage />
     </div>
   );
