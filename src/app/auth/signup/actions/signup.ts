@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "../../../../utils/supabase/server";
+import { getRedirectUrl } from "@/utils/runtime/getRedirectUrl";
 
 export async function signup(formData: FormData) {
   const supabase = await createClient();
@@ -11,9 +12,12 @@ export async function signup(formData: FormData) {
     return { ok: false, message: "Email and password are required." };
   }
 
+  const redirectTo = await getRedirectUrl("/auth/login");
+
   const { error } = await supabase.auth.signUp({
     email,
     password,
+    options: { emailRedirectTo: redirectTo },
   });
   if (error) return { ok: false, message: error.message };
 

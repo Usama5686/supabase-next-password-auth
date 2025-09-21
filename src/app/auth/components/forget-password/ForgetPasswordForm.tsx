@@ -3,10 +3,11 @@
 "use client";
 import { showAlert } from "@/app/features/alert/alertSlice";
 import { useAppDispatch } from "@/app/hooks";
-import { useState } from "react";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+
 import { forgetPassword } from "../../forget-password/actions/forget-password";
 import TextHeading from "@/components/ui/TextHeading";
 
@@ -25,7 +26,6 @@ function ForgetPasswordForm() {
 
     if (res.ok) {
       dispatch(showAlert({ type: "success", message: res.message }));
-      console.log(res.check);
       router.push("/auth/login");
     } else {
       dispatch(showAlert({ type: "error", message: res.message }));
